@@ -21,6 +21,17 @@
   var C7 = {};
   window.C7 = C7;
 
+  /* The site theme adds " | Cyber Starter Kit" to every tab title. Class 7 pages are a separate section. */
+  (function fixTitle() {
+    var suffix = " | Cyber Starter Kit";
+    var t = document.title || "";
+    if (t.slice(-suffix.length) === suffix) {
+      t = t.slice(0, -suffix.length);
+      if (t.indexOf("Class 7") < 0) { t += " | Class 7 Prep"; }
+      document.title = t;
+    }
+  })();
+
   /* "mathematics/3-algebraic-expressions" from any page address under class7-prep */
   C7.pageKey = function (path) {
     var p;

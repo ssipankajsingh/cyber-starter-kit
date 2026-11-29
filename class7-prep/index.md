@@ -10,7 +10,7 @@ This is a free study aid for students preparing for the **Class VII admission ex
 
 It is **not** made by the school, and the school hasn't checked it. I haven't seen the school's past papers, so I don't know the exact style of the questions. Before you rely on any of it, ask the school three things: the exam date, the question format (and whether it's in English or Hindi), and the pass mark.
 
-All the practice questions are written fresh for this site.
+All the practice questions are written fresh for this site. Teachers and parents: see the [notes for teachers](teacher-review.md) if you spot a mistake.
 
 ## The exam at a glance
 

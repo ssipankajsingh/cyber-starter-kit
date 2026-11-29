@@ -46,7 +46,7 @@ From **largest to smallest**:
 ## Handy facts
 
 - **Asia** is the biggest continent, and has the highest mountain, **Mount Everest** (about 8,849 m).
-- **Africa** and **South America** are crossed by the **equator**.
+- The **equator** crosses **Africa** and **South America** (the two big ones to remember). It also touches a few islands of Asia, in Indonesia.
 - **Antarctica** is the coldest continent and sits around the **South Pole**.
 - **Australia** is the smallest continent.
 - The **equator** is an imaginary line round the middle of Earth. It splits Earth into the **Northern Hemisphere** and the **Southern Hemisphere**.
@@ -77,7 +77,7 @@ From **largest to smallest**:
 <div class="pq"><div class="pqt"><span class="pqn">5.</span> Which ocean is named after a country?</div><div class="pqa">The Indian Ocean (named after India).</div></div>
 <div class="pq"><div class="pqt"><span class="pqn">6.</span> Which ocean is the deepest? What is its deepest part called?</div><div class="pqa">The Pacific Ocean. Its deepest part is the Mariana Trench.</div></div>
 <div class="pq"><div class="pqt"><span class="pqn">7.</span> On which continent is India?</div><div class="pqa">Asia.</div></div>
-<div class="pq"><div class="pqt"><span class="pqn">8.</span> Which two continents does the equator pass through?</div><div class="pqa">Africa and South America.</div></div>
+<div class="pq"><div class="pqt"><span class="pqn">8.</span> Which two large continents does the equator cross?</div><div class="pqa">Africa and South America. (It also crosses some islands of Asia, in Indonesia.)</div></div>
 <div class="pq"><div class="pqt"><span class="pqn">9.</span> Which continent is covered in ice?</div><div class="pqa">Antarctica.</div></div>
 <div class="pq"><div class="pqt"><span class="pqn">10.</span> What is the equator?</div><div class="pqa">An imaginary line around the middle of Earth that divides it into the Northern and Southern Hemispheres.</div></div>
 </div>
