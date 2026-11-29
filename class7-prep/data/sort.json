@@ -1,0 +1,25 @@
+{
+  "sets": [
+    {"id": "activities", "title": "Social Science: kinds of economic activity", "back": "social-science/",
+     "buckets": ["Primary", "Secondary", "Tertiary"],
+     "items": [["Farming", 0], ["Fishing", 0], ["Mining coal", 0], ["Cutting timber in a forest", 0], ["Making biscuits in a factory", 1], ["Weaving cloth", 1], ["Building a house", 1], ["Making furniture", 1], ["Teaching in a school", 2], ["Driving a bus", 2], ["Working in a bank", 2], ["A doctor treating patients", 2], ["Selling vegetables in a shop", 2]]},
+    {"id": "heat", "title": "Science: how heat travels", "back": "science/",
+     "buckets": ["Conduction", "Convection", "Radiation"],
+     "items": [["A spoon getting hot in a pan of tea", 0], ["The handle of a hot pan warming up", 0], ["Touching a hot iron bar", 0], ["Water boiling in a pan, hot water rising", 1], ["A sea breeze", 1], ["Warm air rising from a heater", 1], ["Feeling warm in the Sun", 2], ["Warmth from a campfire felt on your face", 2], ["Heat from the Sun reaching Earth", 2]]},
+    {"id": "food", "title": "Science: what food does", "back": "science/",
+     "buckets": ["Gives energy", "Helps growth and repair", "Protects the body"],
+     "items": [["Rice", 0], ["Sugar", 0], ["Ghee", 0], ["Potato", 0], ["Dal (pulses)", 1], ["Milk", 1], ["Eggs", 1], ["Fish", 1], ["Oranges (vitamin C)", 2], ["Carrots (vitamin A)", 2], ["Green leafy vegetables", 2]]},
+    {"id": "animals", "title": "Science: animal groups", "back": "science/",
+     "buckets": ["Mammal", "Bird", "Reptile", "Fish"],
+     "items": [["Whale", 0], ["Bat", 0], ["Cow", 0], ["Dolphin", 0], ["Crow", 1], ["Peacock", 1], ["Penguin", 1], ["Snake", 2], ["Lizard", 2], ["Crocodile", 2], ["Rohu", 3], ["Shark", 3]]},
+    {"id": "angles", "title": "Maths: types of angle", "back": "mathematics/",
+     "buckets": ["Acute", "Right", "Obtuse", "Reflex"],
+     "items": [["35°", 0], ["89°", 0], ["60°", 0], ["90°", 1], ["The corner of a book", 1], ["100°", 2], ["145°", 2], ["179°", 2], ["200°", 3], ["270°", 3], ["350°", 3]]},
+    {"id": "nouns", "title": "English: kinds of noun", "back": "english/",
+     "buckets": ["Proper", "Common", "Abstract", "Collective"],
+     "items": [["Delhi", 0], ["Ganga", 0], ["Riya", 0], ["city", 1], ["teacher", 1], ["book", 1], ["honesty", 2], ["courage", 2], ["childhood", 2], ["team", 3], ["flock", 3], ["crowd", 3]]},
+    {"id": "hindi", "title": "Hindi: तत्सम या तद्भव", "back": "hindi/",
+     "buckets": ["तत्सम", "तद्भव"],
+     "items": [["अग्नि", 0], ["सूर्य", 0], ["चंद्र", 0], ["हस्त", 0], ["कर्ण", 0], ["आग", 1], ["सूरज", 1], ["चाँद", 1], ["हाथ", 1], ["कान", 1]]}
+  ]
+}

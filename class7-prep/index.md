@@ -44,6 +44,8 @@ Every topic page has notes, memory tips, common mistakes, practice questions wit
 
 **Games:** matching games for [English](match.html?deck=english), [Maths](match.html?deck=mathematics), [Science](match.html?deck=science), [Social Science](match.html?deck=social-science) and [Hindi](match.html?deck=hindi). Or open the [Playground](playground.html) to move sliders and see angles, area, speed and temperature change.
 
+**Quick daily habit:** five new questions every day on the [Daily 5](daily.html) page, and a [Sort it](sort.html) game for grouping things (activities, heat, animals, angles, nouns and more).
+
 **Test yourself:** take the [100-mark mock paper](mock.html). It's timed, covers all five subjects in the syllabus mark split, and shows your marks per subject at the end. Do it in the last week, not the first.
 
 ## How to use a chapter
