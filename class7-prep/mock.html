@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 7 Prep Mock Paper</title>
+<style>
+  :root { --bg:#ffffff; --text:#1f2933; --muted:#52606d; --card:#f5f7fa; --line:#d9e2ec;
+          --accent:#157878; --good:#1b7f3b; --goodbg:#e6f4ea; --bad:#b42318; --badbg:#fdecea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141a1f; --text:#e4e9ee; --muted:#a3b0bd; --card:#1d252c; --line:#34414d;
+            --accent:#4fc3c3; --good:#6fd08c; --goodbg:#173323; --bad:#ff8a80; --badbg:#3a1d1b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 60px; }
+  nav a { color:var(--accent); }
+  h1 { margin:.6em 0 .2em; font-size:1.7rem; }
+  h2 { margin:1.4em 0 .2em; font-size:1.25rem; border-bottom:2px solid var(--line); padding-bottom:4px; }
+  .note { color:var(--muted); margin:0 0 1em; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; }
+  select, button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; gap:10px; padding:10px 14px;
+         background:var(--card); border:1px solid var(--line); border-radius:10px; font-weight:700; }
+  #bar.low { border-color:var(--bad); color:var(--bad); }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:14px 0; }
+  .q legend { font-weight:600; padding:0 0 6px; float:left; width:100%; }
+  .q legend + label { clear:both; }
+  label.opt { display:block; padding:6px 8px; margin:4px 0; border-radius:8px; cursor:pointer; }
+  label.opt:hover { background:var(--line); }
+  .q.right { border-color:var(--good); }
+  .q.wrong { border-color:var(--bad); }
+  .result { margin-top:8px; padding:8px 10px; border-radius:8px; }
+  .right .result { background:var(--goodbg); color:var(--good); }
+  .wrong .result { background:var(--badbg); color:var(--bad); }
+  .result span { color:var(--text); }
+  table { border-collapse:collapse; width:100%; margin:10px 0; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; }
+  #score { padding:14px 16px; border-radius:12px; background:var(--card); border:1px solid var(--line); margin:16px 0; }
+  #score .big { font-size:1.3rem; font-weight:700; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="./">← Class 7 prep home</a></nav>
+  <h1>Mock paper (100 marks)</h1>
+  <p class="note">A practice paper to build exam stamina. It uses the same mark split as the syllabus: English 25, Science 25, Maths 25, Social Science 15, Hindi 10. Every question is multiple choice and worth 1 mark. <b>I don't know the school's real format or time limit</b>, so this is only a practice run. Unofficial study aid, not made by the school.</p>
+
+  <div id="setup">
+    <div class="controls">
+      <label for="mins">Time:</label>
+      <select id="mins">
+        <option value="60">60 minutes</option>
+        <option value="90" selected>90 minutes</option>
+        <option value="120">120 minutes</option>
+      </select>
+      <button class="primary" id="start" type="button">Start the paper</button>
+    </div>
+    <p class="note">Rules for a fair test: no notes, no phone, work on paper for Maths, and don't pause. Blank answers score 0. Wrong answers lose nothing.</p>
+    <p id="best" class="note"></p>
+  </div>
+  <p id="status" role="status"></p>
+
+  <div id="bar" class="hidden" role="timer"><span id="clock">--:--</span><span id="count">0 of 100 answered</span></div>
+  <form id="paper" class="hidden" onsubmit="return false"></form>
+  <div class="controls hidden" id="actions">
+    <button class="primary" id="submit" type="button">Hand in my paper</button>
+  </div>
+  <div id="score" class="hidden" role="status" aria-live="polite"></div>
+</main>
+
+<script src="assets/prep.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // subject, file, marks
+  var PLAN = [
+    ["English", "english", 25], ["Science", "science", 25], ["Mathematics", "mathematics", 25],
+    ["Social Science", "social-science", 15], ["Hindi (हिन्दी)", "hindi", 10]
+  ];
+  var banks = {}, paper = [], left = 0, timer = null, finished = false;
+
+  function addText(parent, text) {
+    text.split(/(\^\d+)/).forEach(function (part) {
+      if (/^\^\d+$/.test(part)) { var s = document.createElement("sup"); s.textContent = part.slice(1); parent.appendChild(s); }
+      else if (part) { parent.appendChild(document.createTextNode(part)); }
+    });
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function bestGet() { try { return JSON.parse(localStorage.getItem("c7.mock") || "null"); } catch (e) { return null; } }
+  function bestSet(score) {
+    try {
+      var b = bestGet();
+      if (!b || score > b.best) { localStorage.setItem("c7.mock", JSON.stringify({ best: score })); }
+      return b;
+    } catch (e) { return null; }
+  }
+  (function showBest() {
+    var b = bestGet();
+    if (b) { $("best").textContent = "Your best mock score so far: " + b.best + " out of 100."; }
+  })();
+
+  Promise.all(PLAN.map(function (p) {
+    return fetch("data/" + p[1] + ".json").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (d) { banks[p[1]] = d; });
+  })).catch(function () {
+    $("status").textContent = "The questions couldn't load. If you opened this file straight from your computer, open it from the website instead.";
+    $("start").disabled = true;
+  });
+
+  function build() {
+    paper = [];
+    PLAN.forEach(function (p) {
+      var d = banks[p[1]];
+      // spread questions across chapters: shuffle, then take what the marks need
+      var qs = shuffle(d.questions.slice()).slice(0, p[2]);
+      qs.forEach(function (q) {
+        paper.push({ subj: p[0], d: d, q: q, order: shuffle(q.options.map(function (_, i) { return i; })) });
+      });
+    });
+  }
+  function render() {
+    var form = $("paper"); form.textContent = "";
+    var last = "", n = 0;
+    paper.forEach(function (item, i) {
+      if (item.subj !== last) {
+        last = item.subj; n = 0;
+        var h = document.createElement("h2"); h.textContent = item.subj; form.appendChild(h);
+      }
+      n++;
+      var fs = document.createElement("fieldset"); fs.className = "q";
+      var lg = document.createElement("legend"); addText(lg, n + ". " + item.q.q); fs.appendChild(lg);
+      item.order.forEach(function (oi) {
+        var lab = document.createElement("label"); lab.className = "opt";
+        var inp = document.createElement("input"); inp.type = "radio"; inp.name = "m" + i; inp.value = String(oi);
+        lab.appendChild(inp); lab.appendChild(document.createTextNode(" ")); addText(lab, item.q.options[oi]);
+        fs.appendChild(lab);
+      });
+      item.el = fs; form.appendChild(fs);
+    });
+  }
+  function answered() { return document.querySelectorAll("#paper input:checked").length; }
+  function tick() {
+    var m = Math.floor(left / 60), s = left % 60;
+    $("clock").textContent = "Time left: " + m + ":" + (s < 10 ? "0" : "") + s;
+    $("bar").classList.toggle("low", left <= 300);
+    if (left <= 0) { submit(true); return; }
+    left--;
+  }
+  function start() {
+    build(); render();
+    left = Number($("mins").value) * 60; finished = false;
+    $("setup").classList.add("hidden"); $("score").classList.add("hidden");
+    ["bar", "paper", "actions"].forEach(function (id) { $(id).classList.remove("hidden"); });
+    $("count").textContent = "0 of " + paper.length + " answered";
+    clearInterval(timer); tick(); timer = setInterval(tick, 1000);
+    window.scrollTo(0, 0);
+  }
+  function submit(auto) {
+    if (finished) { return; }
+    if (!auto && !window.confirm("Hand in now? You have answered " + answered() + " of " + paper.length + " questions.")) { return; }
+    finished = true; clearInterval(timer);
+    var per = {}, total = 0;
+    paper.forEach(function (item, i) {
+      var chosen = document.querySelector('input[name="m' + i + '"]:checked');
+      var ok = chosen && Number(chosen.value) === item.q.answer;
+      per[item.subj] = per[item.subj] || { got: 0, max: 0 };
+      per[item.subj].max++;
+      if (ok) { per[item.subj].got++; total++; }
+      item.el.classList.add(ok ? "right" : "wrong");
+      item.el.querySelectorAll("input").forEach(function (x) { x.disabled = true; });
+      var res = document.createElement("div"); res.className = "result";
+      var head = document.createElement("b"); head.textContent = ok ? "Correct. " : (chosen ? "Not quite. " : "No answer. "); res.appendChild(head);
+      var sp = document.createElement("span");
+      if (!ok) { addText(sp, "The answer is " + item.q.options[item.q.answer] + ". "); }
+      addText(sp, item.q.why); res.appendChild(sp); item.el.appendChild(res);
+    });
+    var prev = bestSet(total);
+    $("bar").classList.add("hidden"); $("actions").classList.add("hidden");
+    var sc = $("score"); sc.textContent = "";
+    var big = document.createElement("div"); big.className = "big";
+    big.textContent = (auto ? "Time's up. " : "") + "You scored " + total + " out of " + paper.length + ".";
+    sc.appendChild(big);
+    var tb = document.createElement("table");
+    var hr = tb.insertRow(); ["Subject", "Marks"].forEach(function (t) { var th = document.createElement("th"); th.textContent = t; hr.appendChild(th); });
+    var weakest = null;
+    PLAN.forEach(function (p) {
+      var r = per[p[0]]; if (!r) { return; }
+      var row = tb.insertRow(); row.insertCell().textContent = p[0]; row.insertCell().textContent = r.got + " / " + r.max;
+      var f = r.got / r.max; if (!weakest || f < weakest.f) { weakest = { name: p[0], f: f }; }
+    });
+    sc.appendChild(tb);
+    var tip = document.createElement("p");
+    tip.textContent = "Weakest subject this time: " + weakest.name + ". Read the explanations below, then revise that subject's notes and try again in a few days." +
+      (prev && total > prev.best ? " That's a new personal best!" : (prev ? " Your best is " + Math.max(prev.best, total) + "." : ""));
+    sc.appendChild(tip);
+    var again = document.createElement("button"); again.type = "button"; again.className = "primary"; again.textContent = "Take another paper";
+    again.addEventListener("click", function () { location.reload(); });
+    sc.appendChild(again);
+    sc.classList.remove("hidden");
+    if (window.C7) { C7.markActive(); }
+    window.scrollTo(0, 0);
+  }
+
+  $("start").addEventListener("click", start);
+  $("submit").addEventListener("click", function () { submit(false); });
+  $("paper").addEventListener("change", function () { $("count").textContent = answered() + " of " + paper.length + " answered"; });
+  window.addEventListener("beforeunload", function (e) { if (timer && !finished) { e.preventDefault(); e.returnValue = ""; } });
+})();
+</script>
+</body>
+</html>
